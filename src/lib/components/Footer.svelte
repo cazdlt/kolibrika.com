@@ -26,6 +26,9 @@
 					aria-label="Navegación de pie de página"
 					class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/80"
 				>
+					<a href="{resolve('/')}#partners" class="transition-colors hover:text-wasabi-200">
+						Experiencia
+					</a>
 					<a href="{resolve('/')}#services" class="transition-colors hover:text-wasabi-200">
 						Servicios
 					</a>
@@ -34,9 +37,6 @@
 					</a>
 					<a href="{resolve('/')}#about" class="transition-colors hover:text-wasabi-200">
 						Equipo
-					</a>
-					<a href="{resolve('/')}#partners" class="transition-colors hover:text-wasabi-200">
-						Experiencia
 					</a>
 					<a href="{resolve('/')}#faq" class="transition-colors hover:text-wasabi-200">
 						Preguntas

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { site } from '#lib/data/site.ts';
 	import type { SellingPoint } from '#lib/types/collections.ts';
 	import Button from './style/Button.svelte';
 
@@ -37,7 +38,7 @@
 				<h2
 					class="font-display text-3xl leading-tight font-medium tracking-tight text-white sm:text-4xl lg:text-[2.65rem]"
 				>
-					Criterio comercial con capacidad real de ingeniería.
+					Sin brecha entre quien analiza el negocio y quien construye
 				</h2>
 			</div>
 
@@ -45,13 +46,15 @@
 				{#each sellingPoints as [path, point] (path)}
 					<article class="flex flex-col gap-1.5 py-6">
 						<h3 class="text-base font-semibold text-white sm:text-lg">{point.title}</h3>
-						<p class="text-sm leading-relaxed text-white/80">{point.description}</p>
+						<p class="text-sm leading-relaxed text-white/80 sm:text-base">{point.description}</p>
 					</article>
 				{/each}
 			</div>
 
 			<div>
-				<Button href="#contact" variant="light" size="md">Agendar diagnóstico gratuito</Button>
+				<Button href={site.social.scheduling} external variant="light" size="md">
+					Agendar diagnóstico gratuito
+				</Button>
 			</div>
 		</div>
 	</div>

@@ -14,8 +14,8 @@
 		<div class="lg:col-span-5">
 			<SectionTitle
 				eyebrow="Equipo"
-				title="Dos generaciones, un mismo criterio."
-				subtitle="Combinamos más de dos décadas de trayectoria en inteligencia de mercados con ingeniería de datos e inteligencia artificial aplicada."
+				title="Quiénes lideran cada proyecto"
+				subtitle="Más de veinte años en inteligencia de mercados junto a ingeniería de datos, analítica e IA aplicada."
 			/>
 		</div>
 

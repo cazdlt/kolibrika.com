@@ -5,6 +5,7 @@
 		type?: string;
 		value?: string;
 		placeholder?: string;
+		autocomplete?: HTMLInputElement['autocomplete'];
 		required?: boolean;
 		error?: string;
 	}
@@ -15,6 +16,7 @@
 		type = 'text',
 		value = $bindable(''),
 		placeholder = '',
+		autocomplete,
 		required = false,
 		error = ''
 	}: Props = $props();
@@ -30,6 +32,7 @@
 		{name}
 		{required}
 		{placeholder}
+		{autocomplete}
 		bind:value
 		aria-invalid={error ? 'true' : undefined}
 		aria-describedby={error ? `${name}-error` : undefined}

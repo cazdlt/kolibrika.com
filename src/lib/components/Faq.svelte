@@ -7,7 +7,7 @@
 <SectionContainer id="faq" tone="alt">
 	<div class="grid gap-12 lg:grid-cols-12 lg:items-start">
 		<div class="lg:col-span-4">
-			<SectionTitle eyebrow="Preguntas frecuentes" title="Antes de empezar." />
+			<SectionTitle eyebrow="Preguntas frecuentes" title="Antes de empezar" />
 		</div>
 
 		<div class="divide-y divide-line border-y border-line lg:col-span-8">
@@ -30,7 +30,7 @@
 							<path d="M12 5v14M5 12h14" />
 						</svg>
 					</summary>
-					<p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-muted">
+					<p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-muted sm:text-base">
 						{item.answer}
 					</p>
 				</details>

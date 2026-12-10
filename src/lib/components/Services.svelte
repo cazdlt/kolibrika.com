@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
+	import { serviceSlugByOrder } from '#lib/data/servicePages.ts';
 	import type { Service } from '#lib/types/collections.ts';
 	import SectionContainer from './style/SectionContainer.svelte';
 	import SectionTitle from './style/SectionTitle.svelte';
@@ -11,11 +13,11 @@
 
 <SectionContainer id="services">
 	<div class="grid gap-12 lg:grid-cols-12 lg:items-start">
-		<div class="flex flex-col gap-8 lg:col-span-5">
+		<div class="flex flex-col gap-8 lg:sticky lg:top-24 lg:col-span-5">
 			<SectionTitle
 				eyebrow="Servicios"
-				title="De la pregunta estratégica al sistema de datos que la responde."
-				subtitle="Combinamos criterio de negocio con ingeniería moderna: desde estudios puntuales de mercado hasta plataformas completas de analítica comercial."
+				title="Qué construimos y analizamos"
+				subtitle="Desde estudios puntuales de competencia y portafolio hasta arquitectura de datos, BI y flujos con IA operando día a día."
 			/>
 			<div class="hidden max-w-[250px] pt-2 lg:block">
 				<img
@@ -32,6 +34,7 @@
 
 		<div class="flex flex-col divide-y divide-line border-y border-line lg:col-span-7">
 			{#each services as [path, service], index (path)}
+				{@const slug = service.order ? serviceSlugByOrder[service.order] : undefined}
 				<article class="flex flex-col gap-2 py-7 sm:flex-row sm:items-baseline sm:gap-6">
 					<span
 						class="w-8 shrink-0 font-display text-base font-medium text-seance-700 tabular-nums"
@@ -40,11 +43,28 @@
 					</span>
 					<div class="flex flex-col gap-2">
 						<h3 class="text-lg font-semibold tracking-tight text-ink sm:text-xl">
-							{service.title}
+							{#if slug}
+								<a
+									href={resolve('/servicios/[slug]', { slug })}
+									class="transition-colors hover:text-seance-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-seance-600"
+								>
+									{service.title}
+								</a>
+							{:else}
+								{service.title}
+							{/if}
 						</h3>
 						<p class="text-sm leading-relaxed text-ink-muted sm:text-base">
 							{service.description}
 						</p>
+						{#if slug}
+							<a
+								href={resolve('/servicios/[slug]', { slug })}
+								class="mt-1 inline-flex w-fit items-center gap-1 text-xs font-semibold tracking-wide text-seance-700 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-seance-600"
+							>
+								Ver detalle <span aria-hidden="true">→</span>
+							</a>
+						{/if}
 					</div>
 				</article>
 			{/each}

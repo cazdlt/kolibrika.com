@@ -8,6 +8,7 @@
 		wide?: boolean;
 		disabled?: boolean;
 		href?: string;
+		external?: boolean;
 		onclick?: (event: MouseEvent) => void;
 		children?: Snippet;
 	}
@@ -19,6 +20,7 @@
 		wide = false,
 		disabled = false,
 		href,
+		external = false,
 		onclick,
 		children
 	}: Props = $props();
@@ -44,10 +46,16 @@
 </script>
 
 {#if href}
-	<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
-	<a {href} class={classes}>
+	<!-- eslint-disable svelte/no-navigation-without-resolve -->
+	<a
+		{href}
+		target={external ? '_blank' : undefined}
+		rel={external ? 'external noopener noreferrer' : undefined}
+		class={classes}
+	>
 		{@render children?.()}
 	</a>
+	<!-- eslint-enable svelte/no-navigation-without-resolve -->
 {:else}
 	<button {type} {disabled} {onclick} class={classes}>
 		{@render children?.()}

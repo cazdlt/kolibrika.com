@@ -5,8 +5,12 @@ Project guidance and historical context for AI coding agents working on `kolibri
 ## Overview & Business Context
 
 - **Company:** Kolibrika Consultores (Bogotá, Colombia; serving Colombia and LATAM).
-- **Team & positioning:** Family/partner practice combining **Nancy de la Torre** (strategic market intelligence & pharma expertise) and **Andrés Zamora** (data engineering, BI platforms, and applied AI/LLMs). Public tagline: _"Inteligencia de mercados, datos, BI e IA aplicada"_.
+- **Team & positioning:** Family/partner practice combining **Nancy de la Torre** (psicóloga U. de los Andes; +20 years in strategic market intelligence, BI, sales force effectiveness / SFE, variable pay, and portfolio strategy across Colombia and the Andean Region, with prior leadership roles at Merck, Roche, Bayer HealthCare, Ipsos, Legrand, Chalver, and Heel) and **Andrés Zamora** (electronic engineer; +7 years building data systems, ML, LLMs, and software, including demand forecasting, large-scale product matching, and LLM data/eval strategy at Mercado Libre, plus prior experience at Frubana and production BI platforms). Public tagline: _"Inteligencia de mercados, datos, BI e IA aplicada"_.
 - **Audience:** Prior client track record is in pharma and veterinary health (**Humax Pharmaceutical**, **Weiss Pharma | Lefko**), but the offering generalizes to any B2B operation.
+- **Publicly safe domain capabilities (generalized, never tied to private client implementations):**
+  - Market intelligence & SFE: competitive/portfolio studies, institutional channel analysis with public Colombian sources (e.g. MIPRES, RIPS, SISMED, INVIMA), sales force productivity, variable pay models, and territorial expansion.
+  - Data engineering & BI: integrating corporate ERPs, SQL databases, Excel, and external sources into automated pipelines and Data Warehouses, exposed via BI dashboards or custom web portals with role/territory permissions (without per-seat BI license lock-in) for sales, quotas, collections, and budgets.
+  - Applied AI & ML: demand/inventory forecasting, catalog/product matching, document extraction, and LLM workflows with systematic accuracy evaluations.
 - **Privacy boundary:** Never expose private client implementation details (e.g., from local client repos or Obsidian notes) in public site copy.
 - **Primary conversion goal:** Contact form submissions via **Netlify Forms** (`#contact`).
 - **Language:** Spanish (`lang="es"`), neutral/Colombian register with proper orthography.
@@ -57,7 +61,9 @@ Established through iterative visual reviews with the owner — follow these rul
 - **Root-relative navigation (404 safe):** `Navbar.svelte` and `Footer.svelte` use `resolve('/')` from `$app/paths` (`href={resolve('/')}` and `{resolve('/')}#<section>`) so clicking the logo or section links from `+error.svelte` (404) navigates back to `/`.
 - **External links & ESLint:** Dynamic external URLs (e.g. `site.social.linkedin` in `Footer.svelte`) require `rel="external noopener noreferrer"` and `<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->`.
 - **Contact form (Netlify Forms):** `Contact.svelte` uses `name="contact"`, `method="POST"`, `data-netlify="true"`, `data-netlify-honeypot="bot-field"`, client-side Spanish validation, and submits `application/x-www-form-urlencoded` via `fetch('/')` with fields `form-name`, `bot-field`, `name`, `mail`, `company`, `message`.
+- **SEO service pages:** Dedicated static routes under `src/routes/servicios/[slug]/` (`+page.ts` with `entries()` + `+page.svelte`), backed by `src/lib/data/servicePages.ts` and listed in `static/sitemap.xml`. Keep `Services.svelte` links (`serviceSlugByOrder`) and `static/sitemap.xml` in sync when adding or renaming slugs.
 - **Content collections (Decap CMS 3):** JSON files under `src/lib/data/{services,sellingPoints,partners,people}/` are managed via `static/admin/config.yml` and imported eagerly with `import.meta.glob`. Keep `static/admin/config.yml`, `src/lib/types/collections.ts`, and component globs in sync when changing schemas or folder names.
+- **Archived assets:** Unused legacy images live in `assets-archive/img/` (outside `static/`, so they stay in git without being copied into `build/`).
 - **Prettier ignores:** `src/lib/data/**/*.json`, `static/admin/config.yml`, and `README.md` are ignored in `.prettierignore`.
 
 ## Deployment & Infrastructure

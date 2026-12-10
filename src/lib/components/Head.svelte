@@ -9,14 +9,16 @@
 		canonical?: string;
 		noindex?: boolean;
 		includeStructuredData?: boolean;
+		customStructuredData?: Record<string, unknown>;
 	}
 
 	let {
-		title = `${site.title} — ${site.tagline}`,
+		title = site.seoTitle,
 		description = site.description,
 		canonical,
 		noindex = false,
-		includeStructuredData = false
+		includeStructuredData = false,
+		customStructuredData
 	}: Props = $props();
 
 	const serviceFiles = import.meta.glob<Service>('../data/services/*.json', { eager: true });
@@ -55,6 +57,27 @@
 					{ '@type': 'Country', name: 'Colombia' },
 					{ '@type': 'Place', name: 'América Latina' }
 				],
+				knowsAbout: [
+					'Inteligencia de mercados',
+					'Efectividad de fuerza de ventas (SFE)',
+					'Ingeniería de datos',
+					'Data Warehouse',
+					'Business Intelligence',
+					'Inteligencia artificial aplicada',
+					'Automatización con LLMs'
+				],
+				contactPoint: {
+					'@type': 'ContactPoint',
+					telephone: site.social.phoneE164,
+					email: site.social.mail,
+					contactType: 'sales',
+					availableLanguage: ['Spanish', 'English']
+				},
+				potentialAction: {
+					'@type': 'ScheduleAction',
+					name: 'Agendar diagnóstico gratuito',
+					target: site.social.scheduling
+				},
 				founder: people.map((person) => ({
 					'@type': 'Person',
 					name: person.name,
@@ -98,16 +121,24 @@
 		]
 	};
 
-	const jsonLdTag =
-		'<script type="application/ld+json">' +
-		JSON.stringify(structuredData).replace(/</g, '\\u003c') +
-		'</' +
-		'script>';
+	const activeStructuredData = $derived(
+		customStructuredData ?? (includeStructuredData ? structuredData : null)
+	);
+
+	const jsonLdTag = $derived(
+		activeStructuredData
+			? '<script type="application/ld+json">' +
+					JSON.stringify(activeStructuredData).replace(/</g, '\\u003c') +
+					'</' +
+					'script>'
+			: ''
+	);
 </script>
 
 <svelte:head>
 	<title>{title}</title>
 	<meta name="description" content={description} />
+	<meta name="theme-color" content="#101a0d" />
 	{#if noindex}
 		<meta name="robots" content="noindex, nofollow" />
 	{/if}
@@ -121,6 +152,7 @@
 	<meta property="og:title" content={title} />
 	<meta property="og:description" content={description} />
 	<meta property="og:image" content={ogImageUrl} />
+	<meta property="og:image:type" content="image/jpeg" />
 	<meta property="og:image:width" content={String(site.ogImage.width)} />
 	<meta property="og:image:height" content={String(site.ogImage.height)} />
 	<meta property="og:image:alt" content={site.ogImage.alt} />
@@ -129,7 +161,7 @@
 	<meta name="twitter:description" content={description} />
 	<meta name="twitter:image" content={ogImageUrl} />
 	<meta name="twitter:image:alt" content={site.ogImage.alt} />
-	{#if includeStructuredData}
+	{#if jsonLdTag}
 		<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 		{@html jsonLdTag}
 	{/if}

@@ -74,33 +74,34 @@
 		<div class="flex flex-col gap-6 lg:col-span-5">
 			<SectionTitle
 				eyebrow="Contacto"
-				title="Hablemos de tu mercado o tus datos."
-				subtitle="Agenda una sesión diagnóstica inicial de 30 minutos sin costo ni compromiso."
+				title="Conversemos sobre tu proyecto"
+				subtitle="Agenda una sesión diagnóstica de 30 minutos sin costo, escríbenos por WhatsApp o deja tu mensaje en el formulario."
 			/>
 
-			<div class="flex flex-col gap-2.5 border-t border-line pt-6 text-sm text-ink-muted">
+			<div class="flex flex-wrap items-center gap-3">
+				<Button href={site.social.scheduling} external variant="primary" size="md">
+					Agendar en calendario
+				</Button>
+				<Button href={site.social.whatsapp} external variant="outline" size="md">
+					Escribir por WhatsApp
+				</Button>
+			</div>
+
+			<div class="flex flex-col gap-2 border-t border-line pt-6 text-sm text-ink-muted">
 				<p>{site.location} · Atención para toda la región</p>
-				<a
-					href="mailto:{site.social.mail}"
-					class="w-fit font-medium text-seance-700 underline decoration-seance-200 underline-offset-4 transition-colors hover:text-ink"
-				>
-					{site.social.mail}
-				</a>
 				<div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+					<a
+						href="mailto:{site.social.mail}"
+						class="w-fit font-medium text-seance-700 underline decoration-seance-200 underline-offset-4 transition-colors hover:text-ink"
+					>
+						{site.social.mail}
+					</a>
+					<span aria-hidden="true" class="text-ink-muted/50">·</span>
 					<a
 						href="tel:{site.social.phoneE164}"
 						class="w-fit font-medium text-seance-700 underline decoration-seance-200 underline-offset-4 transition-colors hover:text-ink"
 					>
 						{site.social.phone}
-					</a>
-					<span aria-hidden="true" class="text-ink-muted/50">·</span>
-					<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
-					<a
-						href={site.social.whatsapp}
-						rel="external noopener noreferrer"
-						class="w-fit font-medium text-wasabi-600 underline decoration-wasabi-200 underline-offset-4 transition-colors hover:text-ink"
-					>
-						Escribir por WhatsApp
 					</a>
 				</div>
 			</div>
@@ -110,9 +111,9 @@
 			{#if status === 'success'}
 				<div class="flex flex-col gap-4 border-l-2 border-wasabi-600 py-4 pl-6" role="status">
 					<h3 class="font-display text-2xl font-medium text-ink">Mensaje recibido</h3>
-					<p class="max-w-md text-sm leading-relaxed text-ink-muted">
-						Gracias por escribirnos. Revisaremos tu solicitud y te responderemos pronto para
-						coordinar la sesión inicial.
+					<p class="max-w-md text-sm leading-relaxed text-ink-muted sm:text-base">
+						Gracias por escribirnos. Revisaremos tu solicitud y te responderemos en menos de 1 día
+						hábil para coordinar los siguientes pasos.
 					</p>
 					<div class="pt-2">
 						<Button variant="outline" size="sm" type="button" onclick={() => (status = 'idle')}>
@@ -143,6 +144,7 @@
 							label="Nombre"
 							name="name"
 							placeholder="Tu nombre"
+							autocomplete="name"
 							required={true}
 							bind:value={name}
 							error={errors.name}
@@ -152,6 +154,7 @@
 							name="mail"
 							type="email"
 							placeholder="nombre@empresa.com"
+							autocomplete="email"
 							required={true}
 							bind:value={email}
 							error={errors.email}
@@ -162,6 +165,7 @@
 						label="Empresa (opcional)"
 						name="company"
 						placeholder="Nombre de tu empresa o sector"
+						autocomplete="organization"
 						bind:value={company}
 					/>
 
@@ -183,10 +187,11 @@
 						</p>
 					{/if}
 
-					<div class="pt-1">
+					<div class="flex flex-wrap items-center gap-4 pt-1">
 						<Button type="submit" size="lg" disabled={status === 'submitting'}>
-							{status === 'submitting' ? 'Enviando...' : 'Solicitar sesión diagnóstica'}
+							{status === 'submitting' ? 'Enviando...' : 'Enviar mensaje'}
 						</Button>
+						<p class="text-xs text-ink-muted">Respondemos en menos de 1 día hábil.</p>
 					</div>
 				</form>
 			{/if}

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { site } from '#lib/data/site.ts';
 	import Button from './style/Button.svelte';
 </script>
 
@@ -26,16 +27,18 @@
 				Consultoría de mercados y datos · Colombia y LATAM
 			</p>
 			<h1
-				class="font-display text-4xl leading-[1.06] font-medium tracking-tight sm:text-5xl lg:text-[3.4rem]"
+				class="font-display text-4xl leading-[1.06] font-medium tracking-tight sm:text-5xl lg:text-[3.3rem]"
 			>
-				Decisiones comerciales sobre cifras vivas.
+				Consultoría de mercados, datos e IA para equipos comerciales
 			</h1>
 			<p class="max-w-md text-base leading-relaxed text-white/90 sm:text-lg">
-				Unimos consultoría de mercados con ingeniería de datos, plataformas de BI y automatización
-				con IA para equipos comerciales en Colombia y la región.
+				Pasamos de estudios de competencia y portafolio a pipelines, tableros de BI y automatización
+				operando sobre tus propios datos.
 			</p>
 			<div class="flex flex-wrap items-center gap-6 pt-2">
-				<Button href="#contact" variant="light" size="lg">Agendar diagnóstico gratuito</Button>
+				<Button href={site.social.scheduling} external variant="light" size="lg">
+					Agendar diagnóstico gratuito
+				</Button>
 				<a
 					href="#services"
 					class="border-b border-white/50 pb-0.5 text-sm font-medium text-white transition-colors hover:border-white"
