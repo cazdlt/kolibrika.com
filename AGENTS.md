@@ -73,12 +73,16 @@ Established through iterative visual reviews with the owner — follow these rul
   - Config: `netlify.toml` (`npm run build` → `build/`, `NODE_VERSION = "26"`).
   - Services: Netlify Identity + Git Gateway power `/admin/`; Netlify Forms handles `#contact`.
 - **DNS — Cloudflare:**
-  - Zone: `kolibrika.com` (`zone_id: 29f898292780125a5789964daa80c093`, account `cazdlt@gmail.com`, SSL mode `full`).
+  - Zone: `kolibrika.com` (`zone_id: 29f898292780125a5789964daa80c093`, Cloudflare account `strtchy` / `b25c7dbb5cdb59a9efeb93291b28b094` under `cazdlt@gmail.com`, SSL mode `full`).
   - `CNAME kolibrika.com` → `kolibrika.netlify.app` (`proxied: false`, DNS-only).
   - `CNAME www.kolibrika.com` → `kolibrika.netlify.app` (`proxied: false`, DNS-only).
   - `CNAME strtchy.kolibrika.com` → Cloudflare Tunnel (`proxied: true`) — unrelated app on subdomain; **do not modify**.
+  - `teje.kolibrika.com` → Cloudflare Workers Static Assets (`teje-kolibrika` in account `strtchy`, repo `cazdlt/teje.kolibrika.com`, Custom Domain) — separate portfolio site; **do not modify**.
   - **SSL/TLS rule:** Keep `kolibrika.com` and `www` DNS-only (`proxied: false`) so Netlify provisions/renews Let's Encrypt cleanly. If proxied later, Cloudflare SSL/TLS must be **Full (strict)** (never Flexible).
-- **Domain verification:** `static/d9159c4660b0a1bf22dcf76bef0508a1.html` is used for Brevo (Sendinblue) domain verification — do not delete it.
+- **Email (`@kolibrika.com` — active & verified):**
+  - **Inbound (Cloudflare Email Routing):** `nancy@kolibrika.com` → `kolibrika.consultores@gmail.com`, `camilo@kolibrika.com` → `cazdlt@gmail.com`, `contacto@kolibrika.com` & Catch-all → `zdlt.kolibrika@gmail.com`.
+  - **Outbound (Resend Free plan, sending-only):** `smtp.resend.com:465` (SSL) configured via Gmail _"Send mail as"_ aliases on the three destination Gmail accounts (do not enable Resend inbound/receiving; Cloudflare handles inbound).
+- **Domain verification:** `static/d9159c4660b0a1bf22dcf76bef0508a1.html` is used for legacy Brevo (Sendinblue) domain verification — do not delete it unless Brevo is retired.
 
 ## Known Gaps & Pending Items
 

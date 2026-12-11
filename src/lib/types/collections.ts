@@ -21,6 +21,7 @@ export type Person = {
 	role: string;
 	description: string;
 	linkedin?: string;
+	email?: string;
 	photo?: string;
 	order?: number;
 };
