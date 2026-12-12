@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Firma de correo — Andrés Zamora | Kolibrika Consultores</title>
+		<style>
+			body {
+				margin: 0;
+				padding: 40px 24px;
+				background: #faf9f6;
+				color: #19161d;
+				font-family:
+					-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+				line-height: 1.5;
+			}
+			.wrap {
+				max-width: 680px;
+				margin: 0 auto;
+			}
+			h1 {
+				font-family: Georgia, 'Times New Roman', serif;
+				font-size: 24px;
+				font-weight: 500;
+				margin: 0 0 8px;
+			}
+			.note {
+				font-size: 13px;
+				color: #56505e;
+				margin: 0 0 24px;
+			}
+			.card {
+				background: #ffffff;
+				border: 1px solid #e2dfd7;
+				padding: 28px;
+				margin-bottom: 20px;
+			}
+			.card-dark {
+				background: #1f1f1f;
+				border: 1px solid #333333;
+				padding: 28px;
+				margin-bottom: 24px;
+			}
+			.label {
+				font-size: 11px;
+				text-transform: uppercase;
+				letter-spacing: 0.08em;
+				color: #56505e;
+				margin: 0 0 12px;
+				font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+			}
+			.actions {
+				display: flex;
+				gap: 12px;
+				align-items: center;
+				margin-bottom: 28px;
+			}
+			button {
+				background: #19161d;
+				color: #faf9f6;
+				border: none;
+				padding: 10px 18px;
+				font-size: 13px;
+				font-weight: 500;
+				cursor: pointer;
+			}
+			button:hover {
+				background: #394913;
+			}
+			.status {
+				font-size: 13px;
+				color: #556e1c;
+			}
+			code {
+				font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+				font-size: 12px;
+				background: #f2f0ea;
+				padding: 2px 5px;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="wrap">
+			<h1>Firma de correo — Kolibrika</h1>
+			<p class="note">
+				Haz clic en <strong>Copiar firma para Gmail</strong> y pégala directamente en
+				<em>Gmail → Configuración → Ver toda la configuración → Firma</em>.<br />
+				La firma apunta a <code>https://kolibrika.com/img/email/kolibrika-mark.png</code>.
+			</p>
+
+			<div class="actions">
+				<button id="copy-btn" type="button">Copiar firma para Gmail</button>
+				<span id="status" class="status" aria-live="polite"></span>
+			</div>
+
+			<p class="label">Vista previa (modo claro)</p>
+			<div class="card">
+				<div id="preview-light"></div>
+			</div>
+
+			<p class="label">Vista previa aproximada (modo oscuro Gmail)</p>
+			<div class="card-dark">
+				<div id="preview-dark"></div>
+			</div>
+
+			<!-- Fuente limpia con URL de producción para copiar al portapapeles -->
+			<div id="signature-prod" style="position: absolute; left: -9999px; top: 0">
+				<table
+					cellpadding="0"
+					cellspacing="0"
+					border="0"
+					style="
+						border-collapse: collapse;
+						font-family:
+							-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+						color: #19161d;
+						max-width: 480px;
+					"
+				>
+					<tr>
+						<td valign="top" style="padding: 2px 16px 0 0; border-right: 1px solid #e2dfd7">
+							<a
+								href="https://kolibrika.com"
+								target="_blank"
+								style="text-decoration: none; border: 0"
+							>
+								<img
+									src="https://kolibrika.com/img/email/kolibrika-mark.png"
+									alt="Kolibrika Consultores"
+									width="60"
+									height="60"
+									style="display: block; width: 60px; height: 60px; border: 0; outline: none"
+								/>
+							</a>
+						</td>
+						<td valign="top" style="padding: 0 0 0 16px">
+							<div
+								style="
+									font-family: Georgia, 'Times New Roman', serif;
+									font-size: 17px;
+									font-weight: 700;
+									color: #19161d;
+									line-height: 1.25;
+									margin: 0 0 2px 0;
+								"
+							>
+								Andrés Zamora
+							</div>
+							<div style="font-size: 12.5px; color: #56505e; line-height: 1.4; margin: 0 0 8px 0">
+								Ingeniería de datos, BI e IA aplicada &nbsp;<span style="color: #c5bfb3">|</span
+								>&nbsp;
+								<span style="color: #556e1c; font-weight: 600">Kolibrika Consultores</span>
+							</div>
+							<div style="font-size: 12px; color: #56505e; line-height: 1.55; margin: 0">
+								<a href="tel:+573185608101" style="color: #19161d; text-decoration: none"
+									>+57 318 560 8101</a
+								>
+								&nbsp;<span style="color: #c5bfb3">·</span>&nbsp;
+								<a
+									href="https://wa.me/573185608101"
+									target="_blank"
+									style="color: #556e1c; text-decoration: none"
+									>WhatsApp</a
+								>
+								&nbsp;<span style="color: #c5bfb3">·</span>&nbsp;
+								<span>Bogotá, Colombia</span>
+							</div>
+							<div style="font-size: 12px; color: #56505e; line-height: 1.55; margin: 0">
+								<a
+									href="https://kolibrika.com"
+									target="_blank"
+									style="color: #6417a2; text-decoration: none; font-weight: 600"
+									>kolibrika.com</a
+								>
+								&nbsp;<span style="color: #c5bfb3">·</span>&nbsp;
+								<span>LinkedIn:</span>
+								<a
+									href="https://www.linkedin.com/in/cazdlt/"
+									target="_blank"
+									style="color: #19161d; text-decoration: none"
+									>Andrés</a
+								>
+								<span style="color: #c5bfb3">/</span>
+								<a
+									href="https://www.linkedin.com/company/kolibrika"
+									target="_blank"
+									style="color: #19161d; text-decoration: none"
+									>Kolibrika</a
+								>
+							</div>
+						</td>
+					</tr>
+				</table>
+			</div>
+		</div>
+
+		<script>
+			const prodEl = document.getElementById('signature-prod');
+			const localImg = '../../static/img/email/kolibrika-mark.png';
+			const prodImg = 'https://kolibrika.com/img/email/kolibrika-mark.png';
+
+			const lightHtml = prodEl.innerHTML.replace(prodImg, localImg);
+			document.getElementById('preview-light').innerHTML = lightHtml;
+
+			const darkHtml = lightHtml
+				.replaceAll('#19161d', '#f1eef5')
+				.replaceAll('#56505e', '#b8b2c0')
+				.replaceAll('#556e1c', '#a9d04e')
+				.replaceAll('#6417a2', '#d1a7f2')
+				.replaceAll('#e2dfd7', '#3a3840');
+			document.getElementById('preview-dark').innerHTML = darkHtml;
+
+			document.getElementById('copy-btn').addEventListener('click', async () => {
+				const status = document.getElementById('status');
+				const html = prodEl.innerHTML.trim();
+				try {
+					if (navigator.clipboard && window.ClipboardItem) {
+						await navigator.clipboard.write([
+							new ClipboardItem({
+								'text/html': new Blob([html], { type: 'text/html' }),
+								'text/plain': new Blob([prodEl.innerText.trim()], { type: 'text/plain' })
+							})
+						]);
+					} else {
+						const range = document.createRange();
+						range.selectNodeContents(prodEl);
+						const sel = window.getSelection();
+						sel.removeAllRanges();
+						sel.addRange(range);
+						document.execCommand('copy');
+						sel.removeAllRanges();
+					}
+					status.textContent = 'Firma copiada. Pégala con Cmd+V en Gmail.';
+				} catch {
+					const range = document.createRange();
+					range.selectNodeContents(prodEl);
+					const sel = window.getSelection();
+					sel.removeAllRanges();
+					sel.addRange(range);
+					document.execCommand('copy');
+					sel.removeAllRanges();
+					status.textContent = 'Firma copiada. Pégala con Cmd+V en Gmail.';
+				}
+			});
+		</script>
+	</body>
+</html>
